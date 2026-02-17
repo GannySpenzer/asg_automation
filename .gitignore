@@ -1,0 +1,8 @@
+.vscode/
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+*.dat
+*.log

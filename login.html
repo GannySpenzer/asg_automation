@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EC2 Instance Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-style: normal;
+            white-space: nowrap;
+            color: #D1FF79;
+        }
+
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border-top: 4px solid #D1FF79;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: #D1FF79;
+            opacity: 0.1;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            transform: rotate(30deg);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            font-family: 'Roboto', sans-serif;
+            color: #828282;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            font-family: 'Roboto', sans-serif;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #D1FF79;
+            box-shadow: 0 0 0 3px rgba(209, 255, 121, 0.2);
+        }
+
+        .login-btn {
+            font-family: 'Montserrat', sans-serif;
+            width: 100%;
+            padding: 15px;
+            background: #D1FF79;
+            color: #1a1a1a;
+            border: 2px solid #D1FF79;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(209, 255, 121, 0.4);
+            background: #c1ef69;
+            border-color: #c1ef69;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FF798E;
+            display: none;
+            animation: shake 0.5s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="header">
+            <h1>EC2 Instance Manager</h1>
+            <p class="subtitle">Secure Access Portal</p>
+        </div>
+
+        <div class="login-card">
+            <div class="lock-icon">🔐</div>
+            
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p>Please login to continue</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                Invalid username or password
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>ASG x zeb</p>
+        </div>
+    </div>
+
+    <script>
+        // Check if already logged in
+        if (sessionStorage.getItem('isAuthenticated') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Static credentials
+            const VALID_USERNAME = 'admin';
+            const VALID_PASSWORD = 'Asgadmin@2026';
+            
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                // Set authentication flag
+                sessionStorage.setItem('isAuthenticated', 'true');
+                
+                // Redirect to main page
+                window.location.href = 'index.html';
+            } else {
+                // Show error message
+                errorMessage.classList.add('show');
+                
+                // Clear password field
+                document.getElementById('password').value = '';
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

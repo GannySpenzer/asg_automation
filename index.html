@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC2 Instance Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <script>
+        // Check authentication
+        if (sessionStorage.getItem('isAuthenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <div class="container">
+        <div class="header">
+            <h1>EC2 Instance Manager</h1>
+            <p class="subtitle">Control your EC2 Instance</p>
+            <button onclick="logout()" style="position: absolute; top: 20px; right: 20px; padding: 10px 20px; background: #D1FF79; color: #1a1a1a; border: 2px solid #D1FF79; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: 'Montserrat', sans-serif;">Logout</button>
+        </div>
+
+        <div class="instance-card">
+            <div class="instance-info">
+                <label for="instanceSelect">Select EC2 Instance:</label>
+                <div class="custom-dropdown" id="customDropdown">
+                    <div class="dropdown-selected" onclick="toggleDropdown()">
+                        <span class="selected-text">-- Select an Instance --</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-options" id="dropdownOptions">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-display" id="statusDisplay">
+                <div class="status-icon">⚪</div>
+                <div class="status-text">Unknown</div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-info" onclick="checkStatus()">
+                    <span class="btn-icon">🔍</span>
+                    Check Status
+                </button>
+                <button class="btn btn-success" onclick="startInstance()">
+                    <span class="btn-icon">▶️</span>
+                    Start Instance
+                </button>
+                <button class="btn btn-danger" onclick="stopInstance()">
+                    <span class="btn-icon">⏹️</span>
+                    Stop Instance
+                </button>
+            </div>
+
+            <div class="response-area" id="responseArea"></div>
+        </div>
+
+        <div class="footer">
+            <p>ASG x zeb</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
